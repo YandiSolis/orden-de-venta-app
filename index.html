@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orden de Venta</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+<div class="container">
+    <h1>Orden de Venta</h1>
+
+    <div class="form-section">
+        <div class="form-group">
+            <label for="producto">Producto</label>
+            <select id="producto">
+                <option value='{"nombre":"Lápiz", "precio": 7.50}'>Lápiz</option>
+                <option value='{"nombre":"Borrador", "precio": 6.40}'>Borrador</option>
+                <option value='{"nombre":"Sacapuntas", "precio": 5.50}'>Sacapuntas</option>
+                <option value='{"nombre":"Cuaderno", "precio": 18.00}'>Cuaderno</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="precio-display">Precio Unitario</label>
+            <div id="precio-display">7.50</div>
+            <input type="hidden" id="precio" value="7.50">
+        </div>
+        <div class="form-group">
+            <label for="unidades">Unidades</label>
+            <input type="number" id="unidades" min="1" value="1">
+        </div>
+        <button onclick="agregarProducto()">Agregar</button> 
+    </div>
+
+    <table id="products-table">
+        <thead>
+            <tr>
+                <th>N°</th>
+                <th>Producto</th>
+                <th>Precio Unitario</th>
+                <th>Unidades</th>
+                <th>Monto</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="productos-lista">
+            </tbody>
+    </table>
+
+    <div class="totals-section">
+        <div>
+            <p>Subtotal: <span id="subtotal-amount">0.00</span></p>
+            <p>IVA (16%): <span id="iva-amount">0.00</span></p>
+            <p id="total-amount">Total: <strong><span id="total-final">0.00</span></strong></p>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script> 
+
+</body>
+</html>
